@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic HTML Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minecraft Tools - Item Lookup, Avatar Maker & EXP Calculator | Ghillie</title>
+  <meta name="description"
+        content="A free suite of Minecraft tools that run in your browser. Look up any item, block or mob for IDs and give/summon commands, turn a username's skin into a 3D avatar PFP, and work out exactly how much XP it takes to reach any level. No signup, no ads.">
+  <link rel="canonical" href="https://ghillie.xyz/minecraft-tools/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ghillie">
+  <meta property="og:url" content="https://ghillie.xyz/minecraft-tools/">
+  <meta property="og:title" content="Minecraft Tools - Lookup, Avatar Maker & EXP Calculator | Ghillie">
+  <meta property="og:description"
+        content="Look up every Minecraft item, block and mob, render any skin into a 3D avatar, and calculate the XP for any level. One suite, all in your browser.">
+  <meta property="og:image"
+        content="https://ghillie.xyz/assets/img/metaImgs/Meta-Minecraft-Lookup.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:domain" content="ghillie.xyz">
+  <meta property="twitter:url" content="https://ghillie.xyz/minecraft-tools/">
+  <meta name="twitter:title" content="Minecraft Tools - Lookup, Avatar Maker & EXP Calculator | Ghillie">
+  <meta name="twitter:description"
+        content="Look up every Minecraft item, block and mob, render any skin into a 3D avatar, and calculate the XP for any level. All in your browser.">
+  <meta name="twitter:image"
+        content="https://ghillie.xyz/assets/img/metaImgs/Meta-Minecraft-Lookup.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Minecraft Tools",
+        "url": "https://ghillie.xyz/minecraft-tools/",
+        "description": "A free suite of browser-based Minecraft tools: a lookup for every item, block and mob with IDs and give/summon commands, an avatar maker that renders any username's skin into a 3D profile picture, and an EXP calculator that works out how much experience it takes to reach any level and how to earn it.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Modern browser.",
+        "featureList": [
+          "Search every Minecraft item, block and mob for IDs and commands",
+          "One-click give and summon commands for Java and Bedrock",
+          "Render any username's skin as a 3D avatar PFP",
+          "Calculate XP needed between any two levels",
+          "Break XP down into mob kills, ore mining and smelting",
+          "Convert a raw XP amount into levels gained",
+          "Runs 100% in your browser; no signup or ads"
+        ],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://ghillie.xyz/#person" },
+        "creator": { "@id": "https://ghillie.xyz/#person" },
+        "keywords": "minecraft tools, minecraft item ids, minecraft give command, minecraft avatar maker, minecraft skin to pfp, minecraft xp calculator, minecraft exp calculator, minecraft level xp",
+        "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".lead-answer", "h1"] }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://ghillie.xyz/#person",
+        "name": "Ghillie",
+        "url": "https://ghillie.xyz/",
+        "sameAs": [
+          "https://github.com/Ghilliexyz",
+          "https://twitter.com/Ghilliexyz",
+          "https://discord.com/users/211851747688185856"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Minecraft Tools",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Minecraft Lookup", "url": "https://ghillie.xyz/minecraft-tools/#lookup" },
+          { "@type": "ListItem", "position": 2, "name": "Minecraft Avatar Maker", "url": "https://ghillie.xyz/minecraft-tools/#avatar" },
+          { "@type": "ListItem", "position": 3, "name": "Minecraft EXP Calculator", "url": "https://ghillie.xyz/minecraft-tools/#exp" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much XP does it take to reach level 30 in Minecraft?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Reaching level 30 from level 0 takes 1,395 total experience points. Levels 1-16 each cost more slowly, then the cost climbs faster from level 17 and again from level 32. The EXP calculator works out the exact XP between any two levels." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Minecraft XP per level calculated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The XP inside a level bar is 2*level+7 for levels 0-15, 5*level-38 for 16-30, and 9*level-158 for 31 and up. Total XP to reach a level is level^2+6*level up to 16, 2.5*level^2-40.5*level+360 up to 31, and 4.5*level^2-162.5*level+2220 from 32." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the fastest way to get XP in Minecraft?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Killing mobs gives the most per action: most hostile mobs drop 5 XP, blazes and guardians 10, and the Ender Dragon 12,000 on the first kill. Mining diamond or emerald ore gives 3-7 each, and smelting or bottles o' enchanting fill in the rest. The calculator shows how many of each you need." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these Minecraft tools free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The lookup, avatar maker and EXP calculator are all completely free with no signup or ads, and everything runs in your browser." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ghillie.xyz/" },
+          { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://ghillie.xyz/portfolio/" },
+          { "@type": "ListItem", "position": 3, "name": "Minecraft Tools", "item": "https://ghillie.xyz/minecraft-tools/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Styles & Favicon -->
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/minecraft.css" />
+  <link rel="stylesheet" href="/assets/css/minecraft-avatar.css" />
+  <link rel="stylesheet" href="/assets/css/minecraft-exp.css" />
+  <link rel="stylesheet" href="/assets/css/minecraft-tools.css" />
+  <link rel="preconnect" href="https://static.minecraftitemids.com" crossorigin />
+  <link rel="preconnect" href="https://starlightskins.lunareclipse.studio" crossorigin />
+  <link rel="preconnect" href="https://mc-heads.net" crossorigin />
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png">
+</head>
+
+<body class="tool-page" ondragstart="return false">
+
+  <!-- Film grain + CRT vignette + album-jacket framing (shared VOL.01 chrome) -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vhs" aria-hidden="true"></div>
+  <div class="crop" aria-hidden="true">
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  </div>
+  <span class="meta meta-tl" aria-hidden="true">GHILLIE.XYZ</span>
+  <span class="meta meta-tr" aria-hidden="true">EST. 2016 / SCOTLAND</span>
+  <span class="meta meta-bl" aria-hidden="true">DIGITAL DESIGNER / DEVELOPER</span>
+  <span class="meta meta-br" aria-hidden="true">MINECRAFT LOOKUP</span>
+
+  <!-- Top nav -->
+  <nav class="tool-nav" aria-label="Primary">
+    <a href="/#about">ABOUT</a>
+    <a href="/">HOME</a>
+    <a href="/#portfolio">PORTFOLIO</a>
+  </nav>
+
+  <!-- Suite shell -->
+  <div id="mc-suite">
+    <!-- Sidebar: pick a tool -->
+    <aside class="mt-nav" aria-label="Minecraft tools">
+      <div class="mt-brand">
+        <h1>Minecraft Tools</h1>
+        <p>Lookup · Avatar · EXP</p>
+      </div>
+
+      <div class="mt-tools" role="tablist" aria-label="Choose a tool">
+        <button class="mt-tool" type="button" role="tab" data-tool="lookup" aria-selected="true" aria-controls="panel-lookup">
+          <span class="mt-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <span class="mt-tt"><b>Lookup</b><span>IDs, give &amp; summon commands</span></span>
+        </button>
+
+        <button class="mt-tool" type="button" role="tab" data-tool="avatar" aria-selected="false" aria-controls="panel-avatar">
+          <span class="mt-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+          </span>
+          <span class="mt-tt"><b>Avatar Maker</b><span>Skin to 3D profile picture</span></span>
+        </button>
+
+        <button class="mt-tool" type="button" role="tab" data-tool="exp" aria-selected="false" aria-controls="panel-exp">
+          <span class="mt-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M3 20h18"></path></svg>
+          </span>
+          <span class="mt-tt"><b>EXP Calculator</b><span>XP for any level, and how to earn it</span></span>
+        </button>
+      </div>
+
+      <p class="mt-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        Everything runs in your browser. No signup, no ads.
+      </p>
+    </aside>
+
+    <!-- Main: one panel per tool -->
+    <div class="mt-main">
+
+      <!-- ============ PANEL: Lookup ============ -->
+      <section class="mt-panel" id="panel-lookup" role="tabpanel" aria-label="Minecraft Lookup" data-panel="lookup">
+        <div id="mc-lookup">
+          <section class="mc-hero">
+            <h1>Minecraft Lookup</h1>
+            <p class="lead-answer">Search any Minecraft item, block or mob to instantly see its IDs, one-click <code>/give</code> and <code>/summon</code> commands for Java and Bedrock, how to obtain, farm or spawn it, its uses and drops, and the mechanics worth knowing. Everything on one screen, no ads, all in your browser.</p>
+
+            <div class="mc-searchbar">
+              <div class="mc-search-field">
+                <svg class="mc-search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="mcSearch" type="text" autocomplete="off" spellcheck="false"
+                       placeholder="Search item, block, mob, enchant or potion… (try &quot;mending&quot;, &quot;creeper&quot;)"
+                       aria-label="Search Minecraft items" role="combobox" aria-expanded="false" aria-controls="mcResults" />
+                <span class="mc-kbd" aria-hidden="true">/</span>
+              </div>
+              <ul id="mcResults" role="listbox" aria-label="Item results"></ul>
+            </div>
+
+            <div id="mcChips" aria-label="Popular items"></div>
+          </section>
+
+          <!-- Placeholder before an item is picked -->
+          <div id="mcEmpty">
+            Pick an item, block, mob, enchantment or potion above to see its IDs, commands and info.
+          </div>
+
+          <!-- Rendered item view -->
+          <div id="mcView" hidden></div>
+        </div>
+
+        <!-- Guide & FAQ (AEO content) -->
+        <section class="info-accordion">
+          <h2 class="acc-title">Lookup guide &amp; FAQ</h2>
+
+          <details class="acc">
+            <summary>How to look up a Minecraft item</summary>
+            <div class="acc-body">
+              <ol class="how-to-list">
+                <li><strong>Search the item.</strong> Type a name into the search bar. Fuzzy matching finds items from partial names, so "cane" surfaces Sugar Cane.</li>
+                <li><strong>Select it.</strong> Click a result or press Enter to open the item on one screen.</li>
+                <li><strong>Copy what you need.</strong> Click any ID or a one-click <em>/give</em> command to copy it. Toggle Java or Bedrock syntax.</li>
+                <li><strong>Read the info.</strong> See how to obtain and farm it, its uses, stack size, whether it's renewable, and key mechanics.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>What are item ID, legacy ID and numerical ID?</summary>
+            <div class="acc-body">
+              <p>The <strong>item ID</strong> is the modern namespaced identifier such as <code>minecraft:sugar_cane</code>, used since Java 1.13. The <strong>legacy ID</strong> is the older string name from before 1.13 (for example <code>reeds</code> for sugar cane). The <strong>numerical ID</strong> is the pre-1.8 data value like <code>338</code>. Items added after the 1.13 "Flattening" only have a modern item ID.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>How do I use the give command?</summary>
+            <div class="acc-body"><p>Copy the command shown, for example <code>/give @p minecraft:diamond 64</code>, then paste it into the in-game chat or a command block and press Enter. You need cheats enabled or operator permissions. Use the Java/Bedrock toggle to match your edition.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Does it work for Java and Bedrock Edition?</summary>
+            <div class="acc-body"><p>Yes. Every item has a Java/Bedrock give toggle. Java uses the <code>minecraft:</code> prefix; Bedrock omits it. The supported item IDs are shared across both editions.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Why is the numerical ID missing for some items?</summary>
+            <div class="acc-body"><p>Numerical and legacy IDs were retired in the 1.13 Flattening. Items introduced afterwards, such as netherite ingots, copper, amethyst and the trident, only carry a modern namespaced item ID, so their legacy and numerical fields read "none (post-1.13)".</p></div>
+          </details>
+        </section>
+      </section>
+
+      <!-- ============ PANEL: Avatar Maker ============ -->
+      <section class="mt-panel" id="panel-avatar" role="tabpanel" aria-label="Minecraft Avatar Maker" data-panel="avatar" hidden>
+        <div id="mc-avatar">
+          <section class="av-hero">
+            <h1>Minecraft Avatar Maker</h1>
+            <p class="lead-answer">Type any Minecraft username to render its skin as a 3D profile picture in the classic <strong>Mojang developer</strong> style, then pick a background, frame the head and download a clean square PNG. No signup, no ads, all in your browser.</p>
+
+            <form id="avForm" class="av-form" autocomplete="off">
+              <label class="av-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+                <input id="avUser" type="text" spellcheck="false" maxlength="16"
+                       placeholder="Minecraft username… (try &quot;Notch&quot;)"
+                       aria-label="Minecraft username" />
+              </label>
+              <button id="avGo" class="av-go" type="submit">Render</button>
+            </form>
+
+            <div id="avChips" class="av-chips" aria-label="Example usernames">
+              <button class="av-chip" type="button" data-name="Notch">Notch</button>
+              <button class="av-chip" type="button" data-name="jeb_">jeb_</button>
+              <button class="av-chip" type="button" data-name="Technoblade">Technoblade</button>
+              <button class="av-chip" type="button" data-name="_Ghillie">_Ghillie</button>
+              <button class="av-chip" type="button" data-name="Grian">Grian</button>
+            </div>
+
+            <p id="avMsg" class="av-msg" role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- Studio: preview + controls (revealed after first render) -->
+          <div id="avStudio" class="av-studio" hidden>
+            <!-- left: preview stage -->
+            <div class="av-stage">
+              <div class="av-canvas-wrap">
+                <canvas id="avCanvas" aria-label="Rendered Minecraft avatar preview"></canvas>
+                <div id="avLoading" class="av-overlay" hidden>
+                  <div>
+                    <div class="av-spinner" aria-hidden="true"></div>
+                    <span class="av-load-text">Rendering skin…</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="av-meta-row">
+                <span id="avPlayer" class="av-player"></span>
+                <div id="avSizes" class="av-size" role="group" aria-label="Export size">
+                  <button type="button" data-size="256">256</button>
+                  <button type="button" data-size="512" class="on">512</button>
+                  <button type="button" data-size="1024">1024</button>
+                </div>
+              </div>
+
+              <div class="av-actions">
+                <button id="avDownload" class="av-download" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M4 21h16"></path></svg>
+                  Download PNG
+                </button>
+                <button id="avCopy" class="av-copy" type="button">Copy</button>
+              </div>
+            </div>
+
+            <!-- right: controls -->
+            <div class="av-controls">
+              <div>
+                <p class="av-group-title">Style</p>
+                <div id="avPoses" class="av-poses"></div>
+              </div>
+
+              <div>
+                <p class="av-group-title">Background</p>
+                <div id="avSwatches" class="av-swatches">
+                  <span id="avCustom" class="av-custom" title="Custom colour">
+                    <input id="avCustomIn" type="color" value="#5a3ea0" aria-label="Custom background colour" />
+                  </span>
+                </div>
+                <div class="av-toggles">
+                  <button id="avGradient" class="av-toggle" type="button">Gradient</button>
+                  <span id="avGrad2" class="av-grad2 av-custom" hidden>
+                    <input id="avGrad2In" type="color" value="#0a0a0a" aria-label="Second gradient colour" />
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <p class="av-group-title">Shape</p>
+                <div id="avShape" class="av-seg" role="group" aria-label="Avatar shape">
+                  <button type="button" data-shape="square" class="on">Square</button>
+                  <button type="button" data-shape="rounded">Rounded</button>
+                  <button type="button" data-shape="circle">Circle</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="av-group-title">Framing</p>
+                <div class="av-slider">
+                  <label for="avZoom">Zoom</label>
+                  <input id="avZoom" type="range" min="55" max="220" value="118" />
+                </div>
+                <div class="av-slider">
+                  <label for="avPan">Vertical</label>
+                  <input id="avPan" type="range" min="-40" max="40" value="0" />
+                </div>
+                <button id="avReset" class="av-reset" type="button">Reset framing</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide & FAQ (AEO content) -->
+        <section class="info-accordion">
+          <h2 class="acc-title">Avatar Maker guide &amp; FAQ</h2>
+
+          <details class="acc">
+            <summary>How to make a Minecraft avatar</summary>
+            <div class="acc-body">
+              <ol class="how-to-list">
+                <li><strong>Enter a username.</strong> Type any Minecraft username and press Render. The tool looks up the account and fetches its current skin.</li>
+                <li><strong>Pick a style.</strong> Mojavatar is the classic big-head developer look; you can also switch to Isometric, Head or full-body poses.</li>
+                <li><strong>Style the background.</strong> Choose a colour, gradient or transparency, and a square, rounded or circular shape.</li>
+                <li><strong>Download.</strong> Zoom and reposition if needed, choose 256, 512 or 1024&nbsp;px, then download the PNG or copy it to your clipboard.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>What is the Mojavatar style?</summary>
+            <div class="acc-body"><p>Mojavatar is the render with a large head and a small body that Mojang staff and many Minecraft creators use for their profile pictures. It is the default here because it makes a clean, recognisable PFP, but you can switch styles at any time.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Can I use any Minecraft username?</summary>
+            <div class="acc-body"><p>Yes. Enter any valid Minecraft Java Edition username. The account is resolved to its current skin and rendered live. If no account matches the name, you will see an error instead of a placeholder.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Can I get a transparent background?</summary>
+            <div class="acc-body"><p>Yes. Pick the checkerboard (transparent) swatch and the exported PNG keeps its transparency, so you can drop the avatar onto any design, banner or profile.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Is it free and private?</summary>
+            <div class="acc-body"><p>Yes. The tool is completely free with no signup or ads. The render is generated from the public skin and composited in your browser; nothing you make is stored on a server.</p></div>
+          </details>
+        </section>
+      </section>
+
+      <!-- ============ PANEL: EXP Calculator ============ -->
+      <section class="mt-panel" id="panel-exp" role="tabpanel" aria-label="Minecraft EXP Calculator" data-panel="exp" hidden>
+        <div id="mc-exp">
+          <section class="xp-hero">
+            <h1>Minecraft EXP Calculator</h1>
+            <p class="lead-answer">Work out exactly how much <strong>experience</strong> it takes to get from your current level to a target level, then see how many mobs, ores or smelts add up to it. Or flip it around and turn a raw XP amount into the levels it earns. All the vanilla Java Edition maths, in your browser.</p>
+          </section>
+
+          <div class="xp-modes" role="tablist" aria-label="Calculator mode">
+            <button class="xp-mode-btn on" type="button" role="tab" data-mode="toLevel" aria-selected="true">Reach a level</button>
+            <button class="xp-mode-btn" type="button" role="tab" data-mode="toXp" aria-selected="false">XP to levels</button>
+          </div>
+
+          <!-- Mode: reach a target level -->
+          <div class="xp-mode" data-mode="toLevel">
+            <div class="xp-inputs">
+              <label class="xp-field">
+                <span>Current level</span>
+                <input id="xpFrom" type="number" min="0" max="24791" step="1" value="0" inputmode="numeric" />
+              </label>
+              <label class="xp-field">
+                <span>Target level</span>
+                <input id="xpTo" type="number" min="0" max="24791" step="1" value="30" inputmode="numeric" />
+              </label>
+            </div>
+
+            <div class="xp-result">
+              <div class="xp-big"><span id="xpNeed">0</span><small>experience points needed</small></div>
+              <p class="xp-result-sub"><span>Gain <b id="xpGained"></b></span></p>
+              <div class="xp-breakdown">
+                <div class="xp-bd-row"><span>Total XP at level <b id="xpBdFromLvl">0</b></span><span id="xpBdFrom">0</span></div>
+                <div class="xp-bd-row"><span>Total XP at level <b id="xpBdToLvl">30</b></span><span id="xpBdTo">0</span></div>
+                <div class="xp-bd-row xp-bd-total"><span>XP needed</span><span id="xpBdNeed">0</span></div>
+              </div>
+            </div>
+
+            <!-- Ways to earn -->
+            <details class="xp-sec" open>
+              <summary class="xp-sec-head">
+                <span class="xp-sec-title">Ways to earn <b id="xpWaysNeed">0</b> XP</span>
+                <i class="xp-chev" aria-hidden="true"></i>
+              </summary>
+              <div class="xp-sec-body">
+                <div id="xpFilter" class="xp-filter" role="group" aria-label="Filter XP sources"></div>
+                <div id="xpSources" class="xp-source-grid" aria-live="polite"></div>
+              </div>
+            </details>
+
+            <!-- How the curve works -->
+            <details class="xp-sec">
+              <summary class="xp-sec-head">
+                <span class="xp-sec-title">How the XP curve works</span>
+                <i class="xp-chev" aria-hidden="true"></i>
+              </summary>
+              <div class="xp-sec-body">
+                <p class="xp-panel-lead">Minecraft's XP curve is three formulas stitched together, so each level costs more than the last and the cost accelerates twice as you climb.</p>
+                <div class="xp-formulas">
+                  <div class="xp-formula"><span>Levels 0&ndash;16</span><code>level&sup2; + 6 &times; level</code></div>
+                  <div class="xp-formula"><span>Levels 17&ndash;31</span><code>2.5 &times; level&sup2; &minus; 40.5 &times; level + 360</code></div>
+                  <div class="xp-formula"><span>Level 32+</span><code>4.5 &times; level&sup2; &minus; 162.5 &times; level + 2220</code></div>
+                </div>
+                <p class="xp-panel-foot">Each formula gives the <em>total</em> XP to reach that level from 0. The XP between two levels is simply the difference between their totals.</p>
+              </div>
+            </details>
+
+            <!-- XP curve chart -->
+            <details class="xp-sec" open id="xpCurveSec">
+              <summary class="xp-sec-head">
+                <span class="xp-sec-title">XP curve</span>
+                <span class="xp-legend" aria-hidden="true">
+                  <span class="xp-lg xp-lg-line">Total XP</span>
+                  <span class="xp-lg xp-lg-from">From</span>
+                  <span class="xp-lg xp-lg-to">To</span>
+                </span>
+                <i class="xp-chev" aria-hidden="true"></i>
+              </summary>
+              <div class="xp-sec-body">
+                <div class="xp-chart-wrap"><canvas id="xpChart" aria-label="Line chart of total XP required for each level"></canvas></div>
+              </div>
+            </details>
+
+            <!-- Quick reference -->
+            <details class="xp-sec">
+              <summary class="xp-sec-head">
+                <span class="xp-sec-title">Quick reference (levels 0&ndash;100)</span>
+                <i class="xp-chev" aria-hidden="true"></i>
+              </summary>
+              <div class="xp-sec-body">
+                <div class="xp-ref-scroll">
+                  <table class="xp-ref-table">
+                    <thead><tr><th>Level</th><th>Total XP</th><th>XP to next</th></tr></thead>
+                    <tbody id="xpRefBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Mode: convert an XP amount into levels -->
+          <div class="xp-mode" data-mode="toXp" hidden>
+            <div class="xp-inputs">
+              <label class="xp-field">
+                <span>Starting level</span>
+                <input id="xpStart" type="number" min="0" max="24791" step="1" value="0" inputmode="numeric" />
+              </label>
+              <label class="xp-field">
+                <span>Experience points</span>
+                <input id="xpAmount" type="number" min="0" step="1" value="1395" inputmode="numeric" />
+              </label>
+            </div>
+
+            <div class="xp-picker">
+              <p class="xp-picker-title">Not sure how much XP? Build it from a source</p>
+              <div class="xp-picker-row">
+                <select id="xpSrcSel" aria-label="XP source"></select>
+                <span aria-hidden="true">×</span>
+                <input id="xpSrcCount" type="number" min="0" step="1" value="10" inputmode="numeric" aria-label="How many" />
+                <span id="xpSrcXp" class="xp-src-xp">= 0 XP</span>
+                <button id="xpSrcAdd" class="xp-add" type="button">Add to XP</button>
+              </div>
+            </div>
+
+            <div class="xp-levelcard">
+              <div class="xp-endlevel"><span id="xpEndLevel">0</span><small>level reached</small></div>
+              <p class="xp-end-gained" id="xpEndGained"></p>
+              <div class="xp-bar" aria-hidden="true"><div id="xpBarFill" class="xp-bar-fill"></div></div>
+              <div class="xp-bar-text" id="xpBarText"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide & FAQ (AEO content) -->
+        <section class="info-accordion">
+          <h2 class="acc-title">EXP guide &amp; FAQ</h2>
+
+          <details class="acc">
+            <summary>How to use the EXP calculator</summary>
+            <div class="acc-body">
+              <ol class="how-to-list">
+                <li><strong>Pick a mode.</strong> "Reach a level" tells you the XP between two levels; "XP to levels" tells you what a pile of XP is worth.</li>
+                <li><strong>Enter your levels.</strong> Type your current level and the level you want to reach.</li>
+                <li><strong>Read the total.</strong> See the exact experience points needed and how many levels that is.</li>
+                <li><strong>Choose how to earn it.</strong> The source grid shows how many mob kills, ores or smelts add up to that XP. Filter by category to compare.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>How is XP per level calculated in Minecraft?</summary>
+            <div class="acc-body">
+              <p>The experience inside a single level bar depends on your level: it is <code>2 × level + 7</code> for levels 0–15, <code>5 × level − 38</code> for 16–30, and <code>9 × level − 158</code> for level 31 and up. So early levels are cheap and later ones get steadily more expensive.</p>
+              <p>The <strong>total</strong> XP to reach a level is <code>level² + 6 × level</code> up to level 16, <code>2.5 × level² − 40.5 × level + 360</code> up to 31, and <code>4.5 × level² − 162.5 × level + 2220</code> from level 32 onward.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>How much XP is level 30, and why does that matter?</summary>
+            <div class="acc-body"><p>Level 30 is 1,395 total experience points from scratch. It is the level the enchanting table needs for its best enchantments, which is why so many players grind exactly to 30. This calculator shows the quickest routes there.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Which mobs and blocks give the most XP?</summary>
+            <div class="acc-body"><p>Most hostile mobs drop 5 XP, blazes and guardians drop 10, and the Ender Dragon gives 12,000 on the first kill (500 on respawns). Mining diamond or emerald ore drops 3–7 each, redstone and quartz a few, and smelting ores or throwing bottles o' enchanting fills the gaps. The source grid ranks all of them for the XP you need.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Does this use Java or Bedrock values?</summary>
+            <div class="acc-body"><p>The level curve and per-level maths are the vanilla Java Edition values, which Bedrock also follows closely. Individual mob and ore XP drops match Java Edition; a few Bedrock drops differ slightly but the totals stay very close.</p></div>
+          </details>
+        </section>
+      </section>
+
+      <p class="acc-more" style="max-width:880px;margin:1.6rem auto 0;padding:0 20px;">Explore the rest of the site: the <a href="/darkroom/">Darkroom image tools</a>, the <a href="/wordle/">Wordle Solver</a>, the <a href="/dbviewer/">SQLite DB Viewer</a>, the full <a href="/portfolio/">portfolio</a>, or more <a href="/#about">about Ghillie</a>.</p>
+    </div>
+  </div>
+
+  <div class="footer" style="margin-top:2.5rem;">
+    <ul>
+      <li><a href="https://github.com/Ghilliexyz" target="_blank" rel="noopener noreferrer">GITHUB</a></li>
+      <li><a href="https://discord.com/users/211851747688185856" target="_blank" rel="noopener noreferrer">DISCORD</a></li>
+      <li><a href="https://twitter.com/Ghilliexyz" target="_blank" rel="noopener noreferrer">TWITTER</a></li>
+      <li><a href="https://buymeacoffee.com/ghillie" target="_blank" rel="noopener noreferrer">BUY ME A COFFEE</a></li>
+    </ul>
+  </div>
+
+  <!-- Lookup tool -->
+  <script src="/assets/js/minecraft-db.js" defer></script>
+  <script src="/assets/js/minecraft-ench.js" defer></script>
+  <script src="/assets/js/minecraft-potions.js" defer></script>
+  <script src="/assets/js/minecraft-trades.js" defer></script>
+  <script src="/assets/js/minecraft-loot.js" defer></script>
+  <script src="/assets/js/minecraft-blockfacts.js" defer></script>
+  <script src="/assets/js/minecraft-sounds.js" defer></script>
+  <script src="/assets/js/minecraft-tex.js" defer></script>
+  <script src="/assets/js/minecraft.js" defer></script>
+  <!-- Avatar maker -->
+  <script src="/assets/js/minecraft-avatar.js" defer></script>
+  <!-- EXP calculator -->
+  <script src="/assets/js/minecraft-exp.js" defer></script>
+  <!-- Suite shell (runs last) -->
+  <script src="/assets/js/minecraft-tools.js" defer></script>
+</body>
+</html>
