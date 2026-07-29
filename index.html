@@ -710,6 +710,8 @@
 
     .support { margin-top: 6vh; }
     .support h3 { font-size: clamp(1.2rem, 3vmin, 1.6rem); font-weight: 800; color: #ededed; margin-bottom: 2.6vmin; }
+    .support h3:has(+ .support-blurb) { margin-bottom: 0.8vmin; }
+    .support-blurb { color: #a9a9a9; font-size: clamp(0.9rem, 1.8vmin, 1.05rem); line-height: 1.6; margin: 0 0 2.6vmin; }
     .plans { display: grid; gap: 2vmin; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .plan { padding: 2.2vmin; border-radius: 12px; border: 1px solid rgba(255,255,255,0.07); background: linear-gradient(135deg, #141414, #0d0d0d); }
     .plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1vmin; }
@@ -1395,9 +1397,10 @@
           ],
           support: {
             heading: 'Ongoing support',
+            blurb: 'Optional monthly plans for once your site is live.',
             plans: [
-              { name: 'Basic care', price: '£30 /mo', desc: 'Hosting managed, dependencies updated, one small change per month.' },
-              { name: 'Active', price: '£70 /mo', desc: 'Everything in Basic care, plus up to two hours of active work each month.' },
+              { name: 'Basic care', price: '£30 /mo', desc: 'Hosting managed, dependencies kept up to date, and a few small changes each month.' },
+              { name: 'Active', price: '£70 /mo', desc: 'Everything in Basic care, plus priority turnaround and ongoing changes whenever you need them.' },
             ],
           },
           note: 'All prices are in GBP and exclude domain registration and third-party hosting costs. Custom projects are quoted after a free brief. Final price depends on scope and complexity.',
@@ -1574,6 +1577,7 @@
       const support = p.support ? `
         <div class="support">
           <h3>${esc(p.support.heading)}</h3>
+          ${p.support.blurb ? `<p class="support-blurb">${esc(p.support.blurb)}</p>` : ''}
           <div class="plans">${(p.support.plans || []).map(plan).join('')}</div>
         </div>` : '';
       const cta = p.cta ? `<a class="pricing-cta" href="${esc(p.cta.href)}"${linkAttrs(p.cta.href)}>${esc(p.cta.label)} &rarr;</a>` : '';
@@ -2143,13 +2147,38 @@
         requestAnimationFrame(() => {
           const pricing = detailExtra.querySelector('.pricing');
           if (pricing) pricing.scrollIntoView({ block: 'start' });
+          watchPricingHash(id);
         });
+      } else {
+        watchPricingHash(id);
       }
+    }
+
+    // Keep the URL honest while scrolling: once the pricing block reaches the
+    // middle of the viewport the hash gains a /pricing segment, and loses it on
+    // the way back up. So copying the address bar at pricing shares pricing.
+    // Uses replaceState, NOT location.hash: a hashchange would re-enter the
+    // router and rebuild the detail view out from under the scroll position.
+    let pricingObserver = null;
+    function watchPricingHash(id) {
+      stopPricingHash();
+      const pricing = detailExtra.querySelector('.pricing');
+      if (!pricing || !window.IntersectionObserver) return;
+      pricingObserver = new IntersectionObserver((entries) => {
+        if (!detailView.classList.contains('active')) return;
+        const want = 'portfolio/' + id + (entries[0].isIntersecting ? '/pricing' : '');
+        if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
+      }, { root: detailView, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      pricingObserver.observe(pricing);
+    }
+    function stopPricingHash() {
+      if (pricingObserver) { pricingObserver.disconnect(); pricingObserver = null; }
     }
 
     // Tear down detail content once the view is no longer active.
     function clearDetail() {
       if (bubble) bubble.setDetailOpen(false);
+      stopPricingHash();
       clearTimeout(unloadTimer);
       unloadTimer = setTimeout(() => {
         if (!detailView.classList.contains('active')) {
