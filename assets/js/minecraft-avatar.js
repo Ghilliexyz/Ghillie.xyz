@@ -5,34 +5,52 @@
 
    Pipeline:
      username --(playerdb.co)--> uuid  (CORS-friendly, 400s on unknown players)
-     uuid     --(mc-heads.net)--> skin PNG  (CORS *)
-     skin     --(starlightskins)--> 3D render PNG, transparent bg  (CORS *)
-   The Starlight username resolver is unreliable, so we always pass the skin
-   URL explicitly via ?skinUrl= which the renderer honours.  */
+     uuid     --(nmsr.nickac.dev)--> 3D render PNG, transparent bg  (CORS *)
+
+   NMSR renders straight from a uuid or username at 512px and handles legacy
+   64x32 skins itself, so there's no skin fetch or legacy conversion step. It
+   replaced starlightskins (2026-07-30), which kept going fully 502 and took
+   the whole tool down with it; its `bust` mode is also a closer match for the
+   Mojavatar framing than Starlight's was. The player lookup stays, because a
+   renderer will happily serve Steve for a name that doesn't exist. */
 
 (() => {
   'use strict';
 
   // ---- endpoints -----------------------------------------------------------
   const PLAYERDB = (name) => `https://playerdb.co/api/player/minecraft/${encodeURIComponent(name)}`;
-  const SKIN_URL = (idOrName) => `https://mc-heads.net/skin/${encodeURIComponent(idOrName)}`;
-  const RENDER_URL = (pose, skinUrl) =>
-    `https://starlightskins.lunareclipse.studio/render/${pose}/x/full?skinUrl=${encodeURIComponent(skinUrl)}`;
+  const RENDER_URL = (mode, id) => `https://nmsr.nickac.dev/${mode}/${encodeURIComponent(id)}`;
 
-  // ---- render styles (Starlight render types that support the FULL crop) ---
-  // defaultZoom = fraction of the square the render's WIDTH should span; tall
-  // full-body poses want a smaller value so more of the body is visible.
+  /* No renderer stays up forever, so every style also names a stand-in from a
+     different service (both send Access-Control-Allow-Origin: *). These are
+     rougher renders at the same framing, used only when NMSR can't be reached. */
+  const FALLBACK_URL = {
+    bust:        (id) => `https://visage.surgeplay.com/bust/512/${encodeURIComponent(id)}`,
+    frontbust:   (id) => `https://visage.surgeplay.com/bust/512/${encodeURIComponent(id)}`,
+    head:        (id) => `https://mc-heads.net/head/${encodeURIComponent(id)}/512`,
+    headiso:     (id) => `https://mc-heads.net/head/${encodeURIComponent(id)}/512`,
+    face:        (id) => `https://mc-heads.net/avatar/${encodeURIComponent(id)}/512`,
+    fullbody:    (id) => `https://visage.surgeplay.com/full/512/${encodeURIComponent(id)}`,
+    frontfull:   (id) => `https://mc-heads.net/player/${encodeURIComponent(id)}/512`,
+    fullbodyiso: (id) => `https://mc-heads.net/body/${encodeURIComponent(id)}/512`,
+  };
+  const FALLBACK_NOTE =
+    'The 3D renderer is unreachable right now, so these are simpler stand-in renders.';
+
+  // ---- render styles -------------------------------------------------------
+  // zoom = fraction of the square the render's WIDTH should span; the tall
+  // full-body modes want a smaller value so the whole body fits.
+  // NMSR render modes. The square ones come back 512x512 and the body ones
+  // 512x869, which is where these framing numbers come from.
   const POSES = [
-    { id: 'mojavatar',  label: 'Mojavatar', zoom: 0.82, top: 0.05 },
-    { id: 'head',       label: 'Head',      zoom: 0.86, top: 0.09 },
-    { id: 'isometric',  label: 'Isometric', zoom: 0.80, top: 0.06 },
-    { id: 'default',    label: 'Full Body', zoom: 0.56, top: 0.03 },
-    { id: 'marching',   label: 'Marching',  zoom: 0.58, top: 0.03 },
-    { id: 'cheering',   label: 'Cheering',  zoom: 0.62, top: 0.03 },
-    { id: 'relaxing',   label: 'Relaxing',  zoom: 0.66, top: 0.05 },
-    { id: 'pointing',   label: 'Pointing',  zoom: 0.66, top: 0.03 },
-    { id: 'archer',     label: 'Archer',    zoom: 0.70, top: 0.03 },
-    { id: 'sleeping',   label: 'Sleeping',  zoom: 0.80, top: 0.18 },
+    { id: 'bust',        label: 'Mojavatar',   zoom: 0.92, top: 0.04 },
+    { id: 'frontbust',   label: 'Front Bust',  zoom: 0.92, top: 0.04 },
+    { id: 'head',        label: 'Head',        zoom: 0.86, top: 0.07 },
+    { id: 'headiso',     label: 'Head (Iso)',  zoom: 0.86, top: 0.07 },
+    { id: 'face',        label: 'Face',        zoom: 0.88, top: 0.06 },
+    { id: 'fullbody',    label: 'Full Body',   zoom: 0.56, top: 0.02 },
+    { id: 'frontfull',   label: 'Front Body',  zoom: 0.56, top: 0.02 },
+    { id: 'fullbodyiso', label: 'Isometric',   zoom: 0.56, top: 0.02 },
   ];
 
   // ---- background presets (the classic dev-PFP greens + brand colours) ------
@@ -41,23 +59,13 @@
 
   const EXPORT = 1024; // internal working resolution; downloads scale from this
 
-  // Legacy 64x32 -> 64x64 skin conversion. Old accounts (Notch, jeb_) still use
-  // the pre-1.8 format, which the renderer mangles (missing limbs, black head).
-  // These copies rebuild the second arm/leg from the mirrored first, matching
-  // Mojang's own upgrade (coords from bs-community/skinview-utils).
-  const LEGACY_COPIES = [
-    [4, 16, 4, 4, 20, 48], [8, 16, 4, 4, 24, 48], [0, 20, 4, 12, 24, 52],
-    [4, 20, 4, 12, 20, 52], [8, 20, 4, 12, 16, 52], [12, 20, 4, 12, 28, 52],
-    [44, 16, 4, 4, 36, 48], [48, 16, 4, 4, 40, 48], [40, 20, 4, 12, 40, 52],
-    [44, 20, 4, 12, 36, 52], [48, 20, 4, 12, 32, 52], [52, 20, 4, 12, 44, 52],
-  ];
-
   // ---- state ---------------------------------------------------------------
   const state = {
     player: null,          // { name, id }
-    skinUrl: null,         // resolved skin src for the renderer (url or data URI)
-    pose: 'mojavatar',
+    pose: 'bust',
     images: new Map(),     // pose -> HTMLImageElement (cache per player)
+    frames: new Map(),     // pose -> framing override measured from a fallback
+    rendererDown: false,   // NMSR failed once; use stand-ins until the next player
     bg: { type: 'solid', c1: '#3fbf3f', c2: '#0a0a0a', gradient: false },
     shape: 'square',       // square | rounded | circle
     zoom: 1.18,
@@ -231,21 +239,25 @@
 
     state.player = { name, id };
     state.images.clear();
+    state.frames.clear();
+    // give the 3D renderer another go on each new player, so a brief blip
+    // doesn't cost the posed styles for the rest of the session
+    state.rendererDown = false;
+    markUnavailablePoses();
     els.playerEl.innerHTML = `Skin: <strong>${escapeHtml(name)}</strong>`;
     resetFraming(); // apply the current pose's default framing to the sliders
-
-    // Resolve the skin the renderer should use, upgrading legacy skins first.
-    try {
-      state.skinUrl = await resolveSkinUrl(id);
-    } catch (_) {
-      state.skinUrl = SKIN_URL(id); // best-effort: hand the raw skin to the renderer
-    }
 
     await renderPose(state.pose, true);
   }
 
   // ---- render a pose (fetch + draw) ----------------------------------------
-  function poseMeta(id) { return POSES.find((p) => p.id === id) || POSES[0]; }
+  // Framing comes from the pose's tuned defaults, unless a fallback render
+  // measured its own (different service, different aspect ratio).
+  function poseMeta(id) {
+    const base = POSES.find((p) => p.id === id) || POSES[0];
+    const measured = state.frames.get(id);
+    return measured ? Object.assign({}, base, measured) : base;
+  }
 
   async function selectPose(id) {
     if (state.busy || !state.player) return;
@@ -256,16 +268,26 @@
   }
 
   async function renderPose(id, isNewPlayer) {
+    // the chosen style may have no stand-in while the renderer is down
+    if (state.rendererDown && !FALLBACK_URL[id]) {
+      id = state.pose = firstAvailablePose();
+      els.poses.querySelectorAll('.av-pose')
+        .forEach((b) => b.classList.toggle('on', b.dataset.pose === id));
+    }
     setBusy(true);
     showLoading('Rendering skin…');
     try {
+      const knewFraming = state.frames.has(id);
       const img = await getPoseImage(id);
       state.imgReady = img;
-      draw();
+      // a fallback render measured its own framing: apply it (this draws too)
+      if (!knewFraming && state.frames.has(id)) resetFraming();
+      else draw();
       revealStudio();
-      msg('', true);
+      if (state.rendererDown) warnMsg(FALLBACK_NOTE);
+      else msg('', true);
     } catch (e) {
-      if (isNewPlayer) finishError('Could not render that skin. Try again in a moment.');
+      if (isNewPlayer) finishError('Could not render that skin: the render services are unreachable right now. Try again in a moment.');
       else msg('That style failed to render. Pick another.');
     } finally {
       setBusy(false);
@@ -273,52 +295,60 @@
     }
   }
 
-  function getPoseImage(id) {
-    if (state.images.has(id)) return Promise.resolve(state.images.get(id));
+  function loadImage(src) {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.onload = () => { state.images.set(id, img); resolve(img); };
-      img.onerror = () => reject(new Error('render failed'));
-      img.src = RENDER_URL(id, state.skinUrl);
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('image failed: ' + src));
+      img.src = src;
     });
   }
 
-  // Load the raw skin; hand modern 64x64 skins straight to the renderer, but
-  // convert legacy 64x32 skins to 64x64 and return them as a data URI.
-  function resolveSkinUrl(id) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        if (img.naturalHeight >= 64) { resolve(SKIN_URL(id)); return; }
-        try { resolve(convertLegacySkin(img)); }
-        catch (_) { resolve(SKIN_URL(id)); }
-      };
-      img.onerror = () => reject(new Error('skin load failed'));
-      img.src = SKIN_URL(id);
-    });
-  }
+  // Try the pose renderer; if it's unreachable, fall back to another service
+  // for the styles that have a stand-in.
+  async function getPoseImage(id) {
+    if (state.images.has(id)) return state.images.get(id);
 
-  function convertLegacySkin(img) {
-    const cv = document.createElement('canvas');
-    cv.width = cv.height = 64;
-    const cx = cv.getContext('2d');
-    cx.drawImage(img, 0, 0);            // legacy sheet lands in the top 64x32
-    for (const [sX, sY, w, h, dX, dY] of LEGACY_COPIES) {
-      cx.save();                        // mirror each first-limb region into the second
-      cx.translate(dX + w, dY);
-      cx.scale(-1, 1);
-      cx.drawImage(cv, sX, sY, w, h, 0, 0, w, h);
-      cx.restore();
+    if (!state.rendererDown) {
+      try {
+        const img = await loadImage(RENDER_URL(id, state.player.id));
+        state.images.set(id, img);
+        return img;
+      } catch (_) {
+        state.rendererDown = true;
+        markUnavailablePoses();
+      }
     }
-    // A fully-opaque head overlay is old "filler", not a real hat: clear it so
-    // the renderer doesn't cap the head with a solid black box.
-    const hat = cx.getImageData(32, 0, 32, 16).data;
-    let opaque = true;
-    for (let i = 3; i < hat.length; i += 4) { if (hat[i] !== 255) { opaque = false; break; } }
-    if (opaque) cx.clearRect(32, 0, 32, 16);
-    return cv.toDataURL('image/png');
+
+    const fb = FALLBACK_URL[id];
+    if (!fb) throw new Error('pose unavailable while the renderer is down');
+    const img = await loadImage(fb(state.player.id));
+    state.images.set(id, img);
+    // stand-ins come from a different service at a different aspect ratio, so
+    // size them from the image itself rather than the tuned numbers above
+    const ratio = (img.naturalWidth || img.width) / (img.naturalHeight || img.height);
+    state.frames.set(id, { zoom: Math.min(0.9, 0.92 * ratio), top: 0.04 });
+    return img;
+  }
+
+  // Grey out the posed styles that only the 3D renderer can produce (and put
+  // them back when it's reachable again).
+  function markUnavailablePoses() {
+    if (!els.poses) return;
+    els.poses.querySelectorAll('.av-pose').forEach((b) => {
+      const off = state.rendererDown && !FALLBACK_URL[b.dataset.pose];
+      b.classList.toggle('off', off);
+      b.disabled = off;
+      if (off) b.title = 'Unavailable while the 3D pose renderer is down';
+      else b.removeAttribute('title');
+    });
+  }
+
+  // Nearest style that still renders, for when the chosen one can't.
+  function firstAvailablePose() {
+    const p = POSES.find((x) => FALLBACK_URL[x.id]);
+    return p ? p.id : POSES[0].id;
   }
 
   // ---- compositing ---------------------------------------------------------
@@ -445,7 +475,16 @@
   function hideLoading() { els.loading.hidden = true; }
   function setBusy(b) { state.busy = b; els.go.disabled = b; }
   function finishError(text) { setBusy(false); hideLoading(); msg(text); }
-  function msg(text, ok) { els.msg.textContent = text; els.msg.classList.toggle('ok', !!ok); }
+  function msg(text, ok) {
+    els.msg.textContent = text;
+    els.msg.classList.toggle('ok', !!ok);
+    els.msg.classList.remove('warn');
+  }
+  function warnMsg(text) {
+    els.msg.textContent = text;
+    els.msg.classList.remove('ok');
+    els.msg.classList.add('warn');
+  }
 
   function roundRect(ctx, x, y, w, h, r) {
     ctx.moveTo(x + r, y);

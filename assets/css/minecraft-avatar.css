@@ -114,6 +114,8 @@
   color: #e78; min-height: 1em;
 }
 #mc-avatar .av-msg.ok { color: var(--muted); }
+/* a service is degraded but the tool still works */
+#mc-avatar .av-msg.warn { color: #e8b04b; }
 
 /* ---------- Studio (preview + controls) ---------- */
 #mc-avatar .av-studio {
@@ -214,6 +216,13 @@
 }
 #mc-avatar .av-pose:hover { border-color: var(--line-hover); color: #fff; }
 #mc-avatar .av-pose.on { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+/* styles only the 3D pose renderer can make, while that service is down */
+#mc-avatar .av-pose.off {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+#mc-avatar .av-pose.off:hover { border-color: var(--outline); color: #cfcfcf; }
 
 /* background swatches */
 #mc-avatar .av-swatches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

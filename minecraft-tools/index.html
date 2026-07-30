@@ -4,18 +4,18 @@
   <!-- Basic HTML Meta Tags -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Minecraft Tools - Item Lookup, Avatar Maker & EXP Calculator | Ghillie</title>
+  <title>Minecraft Tools - Item Lookup, Avatar Maker, EXP Calculator & Colour Codes | Ghillie</title>
   <meta name="description"
-        content="A free suite of Minecraft tools that run in your browser. Look up any item, block or mob for IDs and give/summon commands, turn a username's skin into a 3D avatar PFP, and work out exactly how much XP it takes to reach any level. No signup, no ads.">
+        content="A free suite of Minecraft tools that run in your browser. Look up any item, block or mob for IDs and give/summon commands, turn a username's skin into a 3D avatar PFP, work out how much XP a level takes, and write colour codes and hex gradients with live in-game previews and the real character limits. No signup, no ads.">
   <link rel="canonical" href="https://ghillie.xyz/minecraft-tools/">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ghillie">
   <meta property="og:url" content="https://ghillie.xyz/minecraft-tools/">
-  <meta property="og:title" content="Minecraft Tools - Lookup, Avatar Maker & EXP Calculator | Ghillie">
+  <meta property="og:title" content="Minecraft Tools - Lookup, Avatar Maker, EXP Calculator & Colour Codes | Ghillie">
   <meta property="og:description"
-        content="Look up every Minecraft item, block and mob, render any skin into a 3D avatar, and calculate the XP for any level. One suite, all in your browser.">
+        content="Look up every Minecraft item, block and mob, render any skin into a 3D avatar, calculate the XP for any level, and build colour codes and gradients with live previews. One suite, all in your browser.">
   <meta property="og:image"
         content="https://ghillie.xyz/assets/img/metaImgs/Meta-Minecraft-Lookup.png">
 
@@ -23,9 +23,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="twitter:domain" content="ghillie.xyz">
   <meta property="twitter:url" content="https://ghillie.xyz/minecraft-tools/">
-  <meta name="twitter:title" content="Minecraft Tools - Lookup, Avatar Maker & EXP Calculator | Ghillie">
+  <meta name="twitter:title" content="Minecraft Tools - Lookup, Avatar Maker, EXP Calculator & Colour Codes | Ghillie">
   <meta name="twitter:description"
-        content="Look up every Minecraft item, block and mob, render any skin into a 3D avatar, and calculate the XP for any level. All in your browser.">
+        content="Look up every Minecraft item, block and mob, render any skin into a 3D avatar, calculate the XP for any level, and build colour codes and gradients. All in your browser.">
   <meta name="twitter:image"
         content="https://ghillie.xyz/assets/img/metaImgs/Meta-Minecraft-Lookup.png">
 
@@ -38,7 +38,7 @@
         "@type": "WebApplication",
         "name": "Minecraft Tools",
         "url": "https://ghillie.xyz/minecraft-tools/",
-        "description": "A free suite of browser-based Minecraft tools: a lookup for every item, block and mob with IDs and give/summon commands, an avatar maker that renders any username's skin into a 3D profile picture, and an EXP calculator that works out how much experience it takes to reach any level and how to earn it.",
+        "description": "A free suite of browser-based Minecraft tools: a lookup for every item, block and mob with IDs and give/summon commands, an avatar maker that renders any username's skin into a 3D profile picture, an EXP calculator that works out how much experience it takes to reach any level, and a colour code and gradient generator with live in-game previews and the real character limits for chat, anvils, signs, books and MOTDs.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript. Modern browser.",
@@ -49,12 +49,17 @@
           "Calculate XP needed between any two levels",
           "Break XP down into mob kills, ore mining and smelting",
           "Convert a raw XP amount into levels gained",
+          "Write & and section-sign colour codes with Minecraft's exact hex values",
+          "Build hex gradients for 1.16+ servers and MiniMessage",
+          "Check text against the real limits for chat, anvils, signs, books and MOTDs",
+          "Preview text as it appears in chat, on a sign, in a book, in the server list and on a nametag",
+          "Export as &, section-sign, escaped server.properties, MiniMessage or tellraw JSON",
           "Runs 100% in your browser; no signup or ads"
         ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": { "@id": "https://ghillie.xyz/#person" },
         "creator": { "@id": "https://ghillie.xyz/#person" },
-        "keywords": "minecraft tools, minecraft item ids, minecraft give command, minecraft avatar maker, minecraft skin to pfp, minecraft xp calculator, minecraft exp calculator, minecraft level xp",
+        "keywords": "minecraft tools, minecraft item ids, minecraft give command, minecraft avatar maker, minecraft skin to pfp, minecraft xp calculator, minecraft exp calculator, minecraft level xp, minecraft color codes, minecraft colour codes, minecraft chat colors, minecraft gradient generator, minecraft hex colors, minecraft motd generator, minecraft sign generator, minecraft color code list",
         "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".lead-answer", "h1"] }
       },
       {
@@ -74,7 +79,8 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Minecraft Lookup", "url": "https://ghillie.xyz/minecraft-tools/#lookup" },
           { "@type": "ListItem", "position": 2, "name": "Minecraft Avatar Maker", "url": "https://ghillie.xyz/minecraft-tools/#avatar" },
-          { "@type": "ListItem", "position": 3, "name": "Minecraft EXP Calculator", "url": "https://ghillie.xyz/minecraft-tools/#exp" }
+          { "@type": "ListItem", "position": 3, "name": "Minecraft EXP Calculator", "url": "https://ghillie.xyz/minecraft-tools/#exp" },
+          { "@type": "ListItem", "position": 4, "name": "Minecraft Colour Codes & Gradient Generator", "url": "https://ghillie.xyz/minecraft-tools/#color" }
         ]
       },
       {
@@ -97,8 +103,28 @@
           },
           {
             "@type": "Question",
+            "name": "What are the Minecraft colour code hex values?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Each code is one fixed colour: 0 black #000000, 1 dark blue #0000AA, 2 dark green #00AA00, 3 dark aqua #00AAAA, 4 dark red #AA0000, 5 dark purple #AA00AA, 6 gold #FFAA00, 7 gray #AAAAAA, 8 dark gray #555555, 9 blue #5555FF, a green #55FF55, b aqua #55FFFF, c red #FF5555, d light purple #FF55FF, e yellow #FFFF55, f white #FFFFFF. Every colour also has a drop shadow at a quarter brightness, for example red #FF5555 shadows as #3F1515." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the character limit for Minecraft chat, anvils and signs?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A chat message is 256 characters, an anvil rename is 50 (35 before 1.14), a team prefix or suffix is 64, and the server.properties motd is trimmed at 59. Signs and books are limited by width instead: 90 pixels per line across 4 lines on a sign, and 114 pixels across 14 lines on a book page. Colour codes count towards all of those limits." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I make a colour gradient in Minecraft?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Colour each letter with its own hex colour. Java Edition supports full RGB since 1.16, and most plugins accept it written as &#RRGGBB, which Spigot stores as a section sign followed by x and the six hex digits. On servers with MiniMessage you can instead use <gradient:#ff0000:#0000ff>text</gradient>, which is much shorter and matters inside a 50-character anvil name." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a colour code cancel bold text in Minecraft?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In Java Edition any colour code resets bold, italic, underline, strikethrough and obfuscated, so the colour has to come first: &6&lGOLD BOLD works while &l&6GOLD BOLD renders plain. It also means a gradient must repeat the format code after every letter." }
+          },
+          {
+            "@type": "Question",
             "name": "Are these Minecraft tools free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The lookup, avatar maker and EXP calculator are all completely free with no signup or ads, and everything runs in your browser." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The lookup, avatar maker, EXP calculator and colour code generator are all completely free with no signup or ads, and everything runs in your browser." }
           }
         ]
       },
@@ -120,9 +146,10 @@
   <link rel="stylesheet" href="/assets/css/minecraft.css" />
   <link rel="stylesheet" href="/assets/css/minecraft-avatar.css" />
   <link rel="stylesheet" href="/assets/css/minecraft-exp.css" />
+  <link rel="stylesheet" href="/assets/css/minecraft-color.css" />
   <link rel="stylesheet" href="/assets/css/minecraft-tools.css" />
   <link rel="preconnect" href="https://static.minecraftitemids.com" crossorigin />
-  <link rel="preconnect" href="https://starlightskins.lunareclipse.studio" crossorigin />
+  <link rel="preconnect" href="https://nmsr.nickac.dev" crossorigin />
   <link rel="preconnect" href="https://mc-heads.net" crossorigin />
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png">
 </head>
@@ -153,7 +180,7 @@
     <aside class="mt-nav" aria-label="Minecraft tools">
       <div class="mt-brand">
         <h1>Minecraft Tools</h1>
-        <p>Lookup · Avatar · EXP</p>
+        <p>Lookup · Avatar · EXP · Colours</p>
       </div>
 
       <div class="mt-tools" role="tablist" aria-label="Choose a tool">
@@ -176,6 +203,13 @@
             <svg viewBox="0 0 24 24"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M3 20h18"></path></svg>
           </span>
           <span class="mt-tt"><b>EXP Calculator</b><span>XP for any level, and how to earn it</span></span>
+        </button>
+
+        <button class="mt-tool" type="button" role="tab" data-tool="color" aria-selected="false" aria-controls="panel-color">
+          <span class="mt-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 000 18h1.6a2 2 0 001.4-3.4A2 2 0 0116.4 14H19a2 2 0 002-2 9 9 0 00-9-9z"></path><circle cx="8" cy="9.5" r="1"></circle><circle cx="12.5" cy="7.5" r="1"></circle><circle cx="7.5" cy="14.5" r="1"></circle></svg>
+          </span>
+          <span class="mt-tt"><b>Colour Codes</b><span>&amp; and § codes, gradients, limits</span></span>
         </button>
       </div>
 
@@ -575,6 +609,338 @@
         </section>
       </section>
 
+      <!-- ============ PANEL: Colour Codes ============ -->
+      <section class="mt-panel" id="panel-color" role="tabpanel" aria-label="Minecraft Colour Codes" data-panel="color" hidden>
+        <div id="mc-color">
+          <section class="cc-hero">
+            <h1>Minecraft Colour Codes</h1>
+            <p class="lead-answer">Write with <code>&amp;</code> and <code>§</code> codes or build a <strong>hex gradient</strong>, see it in Minecraft's exact colours, and check it against the real limit of wherever it's going: 256 characters in chat, 50 in an anvil, 90 pixels a line on a sign. Every setting comes with a preview of that part of the game.</p>
+          </section>
+
+          <!-- Two columns: the editor on the left, the live preview stuck to
+               the right so it stays on screen while you type. DOM order is
+               editor -> preview -> palette so the stacked (narrow) layout
+               already reads in that order. -->
+          <div class="cc-work">
+
+            <div class="cc-pane cc-pane-edit">
+            <!-- ---------- Editor ---------- -->
+            <div class="cc-editor">
+              <div class="cc-ed-head">
+                <span class="cc-ed-title">Your text</span>
+                <div class="cc-ed-tools">
+                  <button type="button" class="cc-mini" data-sample="&amp;8[&amp;b&amp;lMVP&amp;8] &amp;7Ghillie&amp;f: &amp;fhey!">Rank prefix</button>
+                  <button type="button" class="cc-mini" data-sample="&amp;6&amp;l» &amp;eGhillie&amp;6.xyz &amp;8| &amp;f1.21 Survival&#10;&amp;7Now with &amp;a&amp;lFREE &amp;7ranks!">MOTD</button>
+                  <button type="button" class="cc-mini" data-sample="&amp;4&amp;lWARNING&#10;&amp;0Traps ahead&#10;&amp;0- - - - -&#10;&amp;1&amp;nGhillie.xyz">Sign</button>
+                  <button type="button" class="cc-mini" id="ccStrip">Strip codes</button>
+                  <button type="button" class="cc-mini" id="ccClear">Clear</button>
+                </div>
+              </div>
+
+              <textarea id="ccInput" class="cc-input" rows="3" spellcheck="false" autocomplete="off"
+                        aria-label="Text with Minecraft colour codes">&amp;6&amp;lGHILLIE &amp;8» &amp;fWelcome back, &amp;bplayer&amp;f!</textarea>
+
+              <p class="cc-ed-hint"><span id="ccHint"></span> Press <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> to insert <code>&amp;l</code> <code>&amp;o</code> <code>&amp;n</code>.</p>
+
+              <div class="cc-stats" id="ccStats"></div>
+              <div class="cc-meter" id="ccMeter"></div>
+              <div class="cc-warn" id="ccWarn" role="status" aria-live="polite" hidden></div>
+            </div>
+            </div>
+
+            <div class="cc-pane cc-pane-view">
+            <!-- ---------- Where it's going ---------- -->
+            <p class="cc-group-title">Where is it going? <span>sets the character limit and the preview</span></p>
+            <div class="cc-ctx-row" id="ccCtx" role="tablist" aria-label="Choose where the text will be used">
+              <button type="button" class="cc-ctx on" role="tab" aria-selected="true" data-ctx="chat">Chat</button>
+              <button type="button" class="cc-ctx" role="tab" aria-selected="false" data-ctx="anvil">Anvil</button>
+              <button type="button" class="cc-ctx" role="tab" aria-selected="false" data-ctx="sign">Sign</button>
+              <button type="button" class="cc-ctx" role="tab" aria-selected="false" data-ctx="book">Book</button>
+              <button type="button" class="cc-ctx" role="tab" aria-selected="false" data-ctx="motd">Server MOTD</button>
+              <button type="button" class="cc-ctx" role="tab" aria-selected="false" data-ctx="team">Nametag</button>
+              <button type="button" class="cc-ctx" role="tab" aria-selected="false" data-ctx="item">Item &amp; lore</button>
+              <button type="button" class="cc-ctx" role="tab" aria-selected="false" data-ctx="plain">Plain text</button>
+            </div>
+            <p class="cc-note" id="ccNote"></p>
+
+            <!-- ---------- Previews ---------- -->
+            <div class="cc-views" id="ccViews" data-shadow="on">
+
+              <!-- Chat -->
+              <div class="cc-view" data-view="chat">
+                <div class="cc-scene cc-scene-world">
+                  <div class="cc-chat">
+                    <div class="cc-chat-lines" id="ccChatLines"></div>
+                    <div class="cc-chat-box"><span class="cc-chat-raw" id="ccChatInput"></span><i class="cc-caret" aria-hidden="true"></i></div>
+                  </div>
+                  <div class="cc-hotbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <p class="cc-view-cap">Chat is 320&nbsp;px wide and drawn with a drop shadow. The bar underneath is the input box: vanilla clients show the codes there as raw text, so this is what you type versus what everyone reads.</p>
+              </div>
+
+              <!-- Server list / MOTD -->
+              <div class="cc-view" data-view="motd" hidden>
+                <div class="cc-scene cc-scene-dirt">
+                  <p class="cc-mp-title">Play Multiplayer</p>
+                  <div class="cc-server">
+                    <span class="cc-srv-icon" aria-hidden="true"></span>
+                    <div class="cc-srv-body">
+                      <div class="cc-srv-top">
+                        <span class="cc-srv-name">Ghillie.xyz</span>
+                        <span class="cc-srv-players">12/100</span>
+                        <span class="cc-ping" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="cc-motd" id="ccMotd"></div>
+                    </div>
+                  </div>
+                  <div class="cc-server cc-server-dim" aria-hidden="true">
+                    <span class="cc-srv-icon cc-srv-icon-blank"></span>
+                    <div class="cc-srv-body">
+                      <div class="cc-srv-top"><span class="cc-srv-name">Another Server</span><span class="cc-srv-players">0/20</span><span class="cc-ping cc-ping-low"><i></i><i></i><i></i><i></i><i></i></span></div>
+                      <div class="cc-motd"><span style="color:#AAAAAA">A Minecraft Server</span></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="cc-view-cap">The server list shows two MOTD lines under the name, greyish white by default. In <code>server.properties</code> you write <code>\u00A7</code> instead of <code>§</code> and <code>\n</code> for the line break &mdash; the escaped output below is ready to paste.</p>
+              </div>
+
+              <!-- Sign -->
+              <div class="cc-view" data-view="sign" hidden>
+                <div class="cc-scene cc-scene-world">
+                  <div class="cc-sign">
+                    <div class="cc-sign-face" id="ccSign"></div>
+                    <span class="cc-sign-post" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="cc-view-tools">
+                  <label class="cc-check"><input type="checkbox" id="ccSignGlow"> Glowing text (glow ink sac)</label>
+                </div>
+                <p class="cc-view-cap">Sign text is drawn <em>without</em> a shadow, centred, four lines a side. The edit screen stops each line at 90&nbsp;px rather than a character count, which is why <code>&amp;l</code> bold costs you a pixel per letter.</p>
+              </div>
+
+              <!-- Book -->
+              <div class="cc-view" data-view="book" hidden>
+                <div class="cc-scene cc-scene-gui">
+                  <div class="cc-book">
+                    <div class="cc-book-page" id="ccBook"></div>
+                    <span class="cc-book-count" id="ccBookLines"></span>
+                  </div>
+                </div>
+                <p class="cc-view-cap">A written-book page is 114&nbsp;px wide, 14 lines tall and capped at 1024 bytes. Text wraps on its own, so long words break rather than overflow.</p>
+              </div>
+
+              <!-- Anvil -->
+              <div class="cc-view" data-view="anvil" hidden>
+                <div class="cc-scene cc-scene-gui">
+                  <div class="cc-gui cc-anvil">
+                    <p class="cc-gui-title">Repair &amp; Name</p>
+                    <div class="cc-name-field"><span id="ccAnvil"></span><i class="cc-caret" aria-hidden="true"></i></div>
+                    <div class="cc-anvil-row">
+                      <span class="cc-slot"><img src="/assets/img/minecraft/textures/item/diamond_sword.png" alt="" draggable="false"></span>
+                      <span class="cc-plus" aria-hidden="true">+</span>
+                      <span class="cc-slot"></span>
+                      <span class="cc-arrow" aria-hidden="true"></span>
+                      <span class="cc-slot cc-slot-out"><img src="/assets/img/minecraft/textures/item/diamond_sword.png" alt="" draggable="false"></span>
+                    </div>
+                    <p class="cc-anvil-cost">Enchantment Cost: 1</p>
+                  </div>
+                  <div class="cc-tooltip cc-tip-float">
+                    <div class="cc-tip-name" id="ccAnvilOut"></div>
+                    <div class="cc-tip-sub">Diamond Sword</div>
+                  </div>
+                </div>
+                <p class="cc-view-cap">50 characters, codes included &mdash; and every colour change spends 2 of them (8 for a hex colour). The floating tooltip is the finished item as everyone else sees it.</p>
+              </div>
+
+              <!-- Item name & lore -->
+              <div class="cc-view" data-view="item" hidden>
+                <div class="cc-scene cc-scene-gui">
+                  <div class="cc-inv" aria-hidden="true">
+                    <span class="cc-slot"><img src="/assets/img/minecraft/textures/item/netherite_pickaxe.png" alt="" draggable="false"></span>
+                    <span class="cc-slot"></span><span class="cc-slot"></span><span class="cc-slot"></span>
+                    <span class="cc-slot"><img src="/assets/img/minecraft/textures/item/enchanted_book.png" alt="" draggable="false"></span>
+                    <span class="cc-slot"></span><span class="cc-slot"></span><span class="cc-slot"></span><span class="cc-slot"></span>
+                  </div>
+                  <div class="cc-tooltip">
+                    <div class="cc-tip-name" id="ccTipName"></div>
+                    <div class="cc-tip-lore" id="ccTipLore"></div>
+                  </div>
+                </div>
+                <p class="cc-view-cap">The first line is the item name, every line after it becomes a lore line. Lore starts grey (<code>#AAAAAA</code>) rather than white, so a lore line with no codes on it still isn't the same colour as the name.</p>
+              </div>
+
+              <!-- Nametag / tab list -->
+              <div class="cc-view" data-view="nametag" hidden>
+                <div class="cc-scene cc-scene-world">
+                  <div class="cc-player">
+                    <div class="cc-nametag" id="ccNametag"></div>
+                    <!-- front view of the skin: every piece is cropped straight
+                         out of the 64x64 texture (head, arms, torso, legs) -->
+                    <span class="cc-steve" aria-hidden="true">
+                      <i class="cc-head"></i>
+                      <span class="cc-steve-row">
+                        <i class="cc-arm-r"></i><i class="cc-torso"></i><i class="cc-arm-l"></i>
+                      </span>
+                      <span class="cc-steve-row">
+                        <i class="cc-leg-r"></i><i class="cc-leg-l"></i>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="cc-tab">
+                    <p class="cc-tab-title">Ghillie.xyz</p>
+                    <div class="cc-tab-row"><span class="cc-tab-face" aria-hidden="true"></span><span class="cc-tab-name" id="ccTabName"></span><span class="cc-ping" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+                    <div class="cc-tab-row" aria-hidden="true"><span class="cc-tab-face"></span><span class="cc-tab-name"><span style="color:#FFFFFF;--cc-shadow:#3F3F3F" class="cc-c">Notch</span></span><span class="cc-ping cc-ping-low"><i></i><i></i><i></i><i></i><i></i></span></div>
+                  </div>
+                  <div class="cc-chat cc-chat-mini">
+                    <div class="cc-chat-line"><span id="ccChatName"></span><span class="cc-c" style="color:#FFFFFF;--cc-shadow:#3F3F3F">: gradients look sick</span></div>
+                  </div>
+                </div>
+                <p class="cc-view-cap">A team prefix follows the player everywhere: above their head, in the tab list and in front of their chat name. 64 characters for the prefix and 64 for the suffix on 1.13+.</p>
+              </div>
+
+              <!-- Plain -->
+              <div class="cc-view" data-view="plain" hidden>
+                <div class="cc-plain-wrap" data-bd="dark"><div class="cc-plain" id="ccPlain"></div></div>
+                <div class="cc-view-tools">
+                  <div class="cc-bd-row">
+                    <button type="button" class="cc-bd on" data-bd="dark">Dark</button>
+                    <button type="button" class="cc-bd" data-bd="light">Light</button>
+                    <button type="button" class="cc-bd" data-bd="grey">GUI grey</button>
+                  </div>
+                  <label class="cc-check"><input type="checkbox" id="ccPlainShadow" checked> Drop shadow</label>
+                </div>
+                <p class="cc-view-cap">Just the text. The drop shadow is the colour shifted down to a quarter brightness, one pixel down and right &mdash; the same thing the game draws behind chat, tooltips and nametags.</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="cc-pane cc-pane-tools">
+            <!-- ---------- Palette ---------- -->
+            <p class="cc-group-title">Colours <span>Minecraft's own hex values &mdash; click a swatch to insert its code, or the hex to copy it</span></p>
+            <div class="cc-palette" id="ccPalette">
+              <button type="button" class="cc-sw" data-code="0" style="--sw:#000000"><b>&amp;0</b><span class="cc-sw-nm">Black</span><span class="cc-sw-hex" title="Click to copy">#000000</span></button>
+              <button type="button" class="cc-sw" data-code="1" style="--sw:#0000AA"><b>&amp;1</b><span class="cc-sw-nm">Dark Blue</span><span class="cc-sw-hex" title="Click to copy">#0000AA</span></button>
+              <button type="button" class="cc-sw" data-code="2" style="--sw:#00AA00"><b>&amp;2</b><span class="cc-sw-nm">Dark Green</span><span class="cc-sw-hex" title="Click to copy">#00AA00</span></button>
+              <button type="button" class="cc-sw" data-code="3" style="--sw:#00AAAA"><b>&amp;3</b><span class="cc-sw-nm">Dark Aqua</span><span class="cc-sw-hex" title="Click to copy">#00AAAA</span></button>
+              <button type="button" class="cc-sw" data-code="4" style="--sw:#AA0000"><b>&amp;4</b><span class="cc-sw-nm">Dark Red</span><span class="cc-sw-hex" title="Click to copy">#AA0000</span></button>
+              <button type="button" class="cc-sw" data-code="5" style="--sw:#AA00AA"><b>&amp;5</b><span class="cc-sw-nm">Dark Purple</span><span class="cc-sw-hex" title="Click to copy">#AA00AA</span></button>
+              <button type="button" class="cc-sw" data-code="6" style="--sw:#FFAA00"><b>&amp;6</b><span class="cc-sw-nm">Gold</span><span class="cc-sw-hex" title="Click to copy">#FFAA00</span></button>
+              <button type="button" class="cc-sw" data-code="7" style="--sw:#AAAAAA"><b>&amp;7</b><span class="cc-sw-nm">Gray</span><span class="cc-sw-hex" title="Click to copy">#AAAAAA</span></button>
+              <button type="button" class="cc-sw" data-code="8" style="--sw:#555555"><b>&amp;8</b><span class="cc-sw-nm">Dark Gray</span><span class="cc-sw-hex" title="Click to copy">#555555</span></button>
+              <button type="button" class="cc-sw" data-code="9" style="--sw:#5555FF"><b>&amp;9</b><span class="cc-sw-nm">Blue</span><span class="cc-sw-hex" title="Click to copy">#5555FF</span></button>
+              <button type="button" class="cc-sw" data-code="a" style="--sw:#55FF55"><b>&amp;a</b><span class="cc-sw-nm">Green</span><span class="cc-sw-hex" title="Click to copy">#55FF55</span></button>
+              <button type="button" class="cc-sw" data-code="b" style="--sw:#55FFFF"><b>&amp;b</b><span class="cc-sw-nm">Aqua</span><span class="cc-sw-hex" title="Click to copy">#55FFFF</span></button>
+              <button type="button" class="cc-sw" data-code="c" style="--sw:#FF5555"><b>&amp;c</b><span class="cc-sw-nm">Red</span><span class="cc-sw-hex" title="Click to copy">#FF5555</span></button>
+              <button type="button" class="cc-sw" data-code="d" style="--sw:#FF55FF"><b>&amp;d</b><span class="cc-sw-nm">Light Purple</span><span class="cc-sw-hex" title="Click to copy">#FF55FF</span></button>
+              <button type="button" class="cc-sw" data-code="e" style="--sw:#FFFF55"><b>&amp;e</b><span class="cc-sw-nm">Yellow</span><span class="cc-sw-hex" title="Click to copy">#FFFF55</span></button>
+              <button type="button" class="cc-sw" data-code="f" style="--sw:#FFFFFF"><b>&amp;f</b><span class="cc-sw-nm">White</span><span class="cc-sw-hex" title="Click to copy">#FFFFFF</span></button>
+            </div>
+
+            <p class="cc-group-title">Formatting <span>a colour code clears all of these, so re-apply them after</span></p>
+            <div class="cc-formats" id="ccFormats">
+              <button type="button" class="cc-fmt" data-code="l"><b>&amp;l</b><span style="font-weight:800">Bold</span></button>
+              <button type="button" class="cc-fmt" data-code="o"><b>&amp;o</b><span style="font-style:italic">Italic</span></button>
+              <button type="button" class="cc-fmt" data-code="n"><b>&amp;n</b><span style="text-decoration:underline">Underline</span></button>
+              <button type="button" class="cc-fmt" data-code="m"><b>&amp;m</b><span style="text-decoration:line-through">Strikethrough</span></button>
+              <button type="button" class="cc-fmt" data-code="k"><b>&amp;k</b><span>Obfuscated</span></button>
+              <button type="button" class="cc-fmt" data-code="r"><b>&amp;r</b><span>Reset</span></button>
+            </div>
+
+            <!-- ---------- Gradient builder ---------- -->
+            <div class="cc-grad">
+              <p class="cc-group-title">Gradient <span>hex colours, letter by letter &mdash; 1.16+ servers and MiniMessage</span></p>
+              <div class="cc-grad-bar" id="ccGradBar" aria-hidden="true"></div>
+              <div class="cc-grad-row">
+                <div class="cc-grad-stops" id="ccGradStops"></div>
+                <button type="button" class="cc-mini" id="ccGradAdd">+ Colour</button>
+                <button type="button" class="cc-mini" id="ccGradRev">Reverse</button>
+                <label class="cc-check"><input type="checkbox" id="ccGradSpaces"> Colour spaces too</label>
+                <button type="button" class="cc-apply" id="ccGradApply">Apply gradient</button>
+                <span class="cc-grad-count" id="ccGradCount"></span>
+              </div>
+              <div class="cc-presets" id="ccGradPresets" aria-label="Gradient presets"></div>
+            </div>
+            </div>
+          </div>
+
+          <!-- ---------- Outputs ---------- -->
+          <div class="cc-outs">
+            <p class="cc-group-title">Copy it out <span>the same text in every format a server might want</span></p>
+            <label class="cc-check"><input type="checkbox" id="ccSpigotX"> Write hex the raw Spigot way (<code>§x§R§R§G§G§B§B</code>)</label>
+
+            <div class="cc-out"><span class="cc-out-lb">Ampersand</span><code id="ccOutAmp"></code><button type="button" class="cc-copy" data-cc-copy="ccOutAmp">Copy</button></div>
+            <div class="cc-out"><span class="cc-out-lb">Section (§)</span><code id="ccOutSection"></code><button type="button" class="cc-copy" data-cc-copy="ccOutSection">Copy</button></div>
+            <div class="cc-out"><span class="cc-out-lb">server.properties</span><code id="ccOutEsc"></code><button type="button" class="cc-copy" data-cc-copy="ccOutEsc">Copy</button></div>
+            <div class="cc-out"><span class="cc-out-lb">MiniMessage</span><code id="ccOutMini"></code><button type="button" class="cc-copy" data-cc-copy="ccOutMini">Copy</button></div>
+            <div class="cc-out"><span class="cc-out-lb">JSON / tellraw</span><code id="ccOutJson"></code><button type="button" class="cc-copy" data-cc-copy="ccOutJson">Copy</button></div>
+            <div class="cc-out"><span class="cc-out-lb">Plain text</span><code id="ccOutPlain"></code><button type="button" class="cc-copy" data-cc-copy="ccOutPlain">Copy</button></div>
+          </div>
+        </div>
+
+        <!-- Guide & FAQ (AEO content) -->
+        <section class="info-accordion">
+          <h2 class="acc-title">Colour code guide &amp; FAQ</h2>
+
+          <details class="acc">
+            <summary>How to use Minecraft colour codes</summary>
+            <div class="acc-body">
+              <ol class="how-to-list">
+                <li><strong>Type your text.</strong> Put a code in front of the part you want to colour, like <code>&amp;cred text</code>. Click a swatch to insert its code at the cursor.</li>
+                <li><strong>Add formatting after the colour.</strong> A colour code wipes bold, italic and the rest, so write <code>&amp;c&amp;lred bold</code> in that order.</li>
+                <li><strong>Pick where it's going.</strong> Chat, anvil, sign, book, MOTD, nametag or item lore &mdash; each sets the real limit and previews that part of the game.</li>
+                <li><strong>Watch the meter.</strong> It counts the raw string, codes included, and warns before you go over. Signs and books are measured in pixels, not characters.</li>
+                <li><strong>Copy the format you need.</strong> <code>&amp;</code> codes for most plugins, <code>§</code> for in-game, escaped <code>\u00A7</code> for <code>server.properties</code>, or MiniMessage and JSON.</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>What are the Minecraft colour code hex values?</summary>
+            <div class="acc-body">
+              <p>Every code maps to one fixed colour: <code>&amp;0</code> black <code>#000000</code>, <code>&amp;1</code> dark blue <code>#0000AA</code>, <code>&amp;2</code> dark green <code>#00AA00</code>, <code>&amp;3</code> dark aqua <code>#00AAAA</code>, <code>&amp;4</code> dark red <code>#AA0000</code>, <code>&amp;5</code> dark purple <code>#AA00AA</code>, <code>&amp;6</code> gold <code>#FFAA00</code>, <code>&amp;7</code> gray <code>#AAAAAA</code>, <code>&amp;8</code> dark gray <code>#555555</code>, <code>&amp;9</code> blue <code>#5555FF</code>, <code>&amp;a</code> green <code>#55FF55</code>, <code>&amp;b</code> aqua <code>#55FFFF</code>, <code>&amp;c</code> red <code>#FF5555</code>, <code>&amp;d</code> light purple <code>#FF55FF</code>, <code>&amp;e</code> yellow <code>#FFFF55</code> and <code>&amp;f</code> white <code>#FFFFFF</code>.</p>
+              <p>Each one also has a drop-shadow colour, which is the foreground at a quarter brightness &mdash; red <code>#FF5555</code> shadows as <code>#3F1515</code>. Gold is the one oddity: its shadow comes out <code>#2A2A00</code> rather than <code>#3F2A00</code>, because the game builds the shadow from the un-brightened gold. The previews here use both.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Why does my bold text stop working after a colour code?</summary>
+            <div class="acc-body"><p>Because a colour code resets the style. In Java Edition, any of <code>&amp;0</code>&ndash;<code>&amp;f</code> (or a hex colour) clears bold, italic, underline, strikethrough and obfuscated. Put the colour first and the formatting second &mdash; <code>&amp;6&amp;lGOLD BOLD</code> works, <code>&amp;l&amp;6GOLD BOLD</code> comes out plain. It also means a gradient has to repeat <code>&amp;l</code> after every single letter, which the character counter here accounts for.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>How do I make a colour gradient in Minecraft?</summary>
+            <div class="acc-body">
+              <p>Gradients aren't a single code: you colour each letter individually with a hex colour. Since 1.16 Java accepts full RGB, and most plugins take it written as <code>&amp;#RRGGBB</code> (Spigot stores it as <code>§x§R§R§G§G§B§B</code>, which the toggle above will output). Pick your stops in the gradient builder, hit Apply, and every character gets its own hex code.</p>
+              <p>If your server has MiniMessage &mdash; Paper, Velocity, LuckPerms, DeluxeChat and plenty more &mdash; use the MiniMessage output instead: <code>&lt;gradient:#ff0000:#0000ff&gt;text&lt;/gradient&gt;</code> is far shorter, which matters inside a 50-character anvil name.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>What are the character limits for chat, signs, anvils and books?</summary>
+            <div class="acc-body">
+              <p>A chat message is 256 characters. An anvil rename is 50 (35 before 1.14). A scoreboard team prefix or suffix is 64 each. The <code>motd</code> line in <code>server.properties</code> is trimmed at 59 characters.</p>
+              <p>Signs and books are measured in pixels instead: a sign line stops at 90&nbsp;px across four lines a side, and a book page is 114&nbsp;px wide, 14 lines tall and 1024 bytes. Letter widths vary &mdash; <code>i</code> is 2&nbsp;px, <code>l</code> is 3, most letters are 6, and bold adds 1&nbsp;px each &mdash; so this tool measures with the game's own font widths rather than guessing.</p>
+              <p>Colour codes count towards every one of those limits, which is the usual reason a name that looked fine gets rejected.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>What's the difference between &amp; and §?</summary>
+            <div class="acc-body"><p>They're the same thing at different stages. <code>§</code> (section sign, U+00A7) is what Minecraft actually reads, but you can't type it into a vanilla client, so plugins and config files let you write <code>&amp;</code> and translate it for you. Use <code>&amp;</code> in plugin configs and commands, <code>§</code> in files you're editing directly, and <code>\u00A7</code> in <code>server.properties</code> where the file format needs it escaped.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Do colour codes work in Bedrock Edition?</summary>
+            <div class="acc-body"><p>Mostly. Bedrock reads the same <code>§</code> colour codes and adds its own material colours &mdash; <code>§g</code> minecoin gold, <code>§h</code> quartz, <code>§i</code> iron, <code>§j</code> netherite, <code>§p</code> gold, <code>§q</code> emerald, <code>§s</code> diamond, <code>§t</code> lapis and <code>§u</code> amethyst. It has no underline or strikethrough, and no arbitrary hex colours, so a gradient built here will show up as the nearest legacy colours or not at all. The previews and hex values on this page are Java Edition.</p></div>
+          </details>
+
+          <details class="acc">
+            <summary>Is it free and private?</summary>
+            <div class="acc-body"><p>Yes. Nothing you type leaves your browser &mdash; the parsing, the previews, the gradients and the font measurements all run locally, with no signup and no ads.</p></div>
+          </details>
+        </section>
+      </section>
+
       <p class="acc-more" style="max-width:880px;margin:1.6rem auto 0;padding:0 20px;">Explore the rest of the site: the <a href="/darkroom/">Darkroom image tools</a>, the <a href="/wordle/">Wordle Solver</a>, the <a href="/dbviewer/">SQLite DB Viewer</a>, the full <a href="/portfolio/">portfolio</a>, or more <a href="/#about">about Ghillie</a>.</p>
     </div>
   </div>
@@ -602,6 +968,8 @@
   <script src="/assets/js/minecraft-avatar.js" defer></script>
   <!-- EXP calculator -->
   <script src="/assets/js/minecraft-exp.js" defer></script>
+  <!-- Colour codes -->
+  <script src="/assets/js/minecraft-color.js" defer></script>
   <!-- Suite shell (runs last) -->
   <script src="/assets/js/minecraft-tools.js" defer></script>
 </body>

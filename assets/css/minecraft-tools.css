@@ -97,7 +97,11 @@
 
 /* ---------- Responsive: sidebar becomes a top row ---------- */
 @media (max-width: 900px) {
-  #mc-suite { flex-direction: column; gap: 14px; }
+  /* stretch: the base rule's align-items:flex-start would make the stacked
+     children fit-content, so a tool with intrinsically wide content (a long
+     unwrapped line of Minecraft text) would widen the whole page */
+  #mc-suite { flex-direction: column; align-items: stretch; gap: 14px; }
+  .mt-main { width: 100%; }
   .mt-nav {
     width: 100%; position: static; top: auto;
     flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px;

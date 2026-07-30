@@ -1755,13 +1755,19 @@
     setTimeout(function () { el.classList.remove("copied"); }, 700);
   }
 
-  // Global shortcut: "/" focuses search
+  // Global shortcut: "/" focuses search.
+  // This tool shares its page with the other Minecraft tools, so only grab the
+  // key when the Lookup is the visible panel and the user isn't already typing
+  // somewhere (otherwise "/" can't be typed into any other tool's field).
   document.addEventListener("keydown", function (e) {
-    if (e.key === "/" && document.activeElement !== input) {
-      e.preventDefault();
-      input.focus();
-      input.select();
-    }
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var a = document.activeElement;
+    if (a === input) return;
+    if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+    if (!input.getClientRects().length) return; // Lookup panel isn't on screen
+    e.preventDefault();
+    input.focus();
+    input.select();
   });
 
   /* ---- Init: deep-link + suggestion chips -------------------- */

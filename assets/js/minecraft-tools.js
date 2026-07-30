@@ -15,17 +15,23 @@
 (() => {
   "use strict";
 
-  const TOOLS = { lookup: "panel-lookup", avatar: "panel-avatar", exp: "panel-exp" };
+  const TOOLS = { lookup: "panel-lookup", avatar: "panel-avatar", exp: "panel-exp", color: "panel-color" };
   const ALIASES = {
     lookup: "lookup", item: "lookup", items: "lookup", search: "lookup",
     avatar: "avatar", pfp: "avatar", skin: "avatar",
     exp: "exp", xp: "exp", experience: "exp", levels: "exp", level: "exp",
+    color: "color", colour: "color", colors: "color", colours: "color",
+    codes: "color", colorcodes: "color", gradient: "color", gradients: "color",
   };
-  const LABELS = { lookup: "MINECRAFT LOOKUP", avatar: "AVATAR MAKER", exp: "EXP CALCULATOR" };
+  const LABELS = {
+    lookup: "MINECRAFT LOOKUP", avatar: "AVATAR MAKER",
+    exp: "EXP CALCULATOR", color: "COLOUR CODES",
+  };
   const TITLES = {
     lookup: "Minecraft Lookup, Minecraft Tools | Ghillie",
     avatar: "Minecraft Avatar Maker, Minecraft Tools | Ghillie",
     exp: "Minecraft EXP Calculator, Minecraft Tools | Ghillie",
+    color: "Minecraft Colour Codes & Gradients, Minecraft Tools | Ghillie",
   };
 
   const navBtns = [...document.querySelectorAll(".mt-tool[data-tool]")];
